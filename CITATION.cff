@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "To cite this tool, use this file. To cite the standard, as its Part 7 gives it: Weeks, A. D. (2026). The Data Licensing Standard for AI (TDLS-AI) v0.1. Sealed on the date in the published time-stamp token."
 title: "Data Raisonné"
-version: "0.1.0"
+version: "0.1.1"
 type: software
 license:
   - MIT

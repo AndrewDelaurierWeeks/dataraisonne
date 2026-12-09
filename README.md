@@ -1,8 +1,8 @@
 # Data Raisonné
 
-Data Raisonné checks a vendor declaration under The Data Licensing Standard for AI (TDLS-AI) v0.1 and fills the standard's scoring sheet with what the declaration's own fields state. Version 0.1.0, for schema 0.3.0.
+Data Raisonné checks a vendor declaration under The Data Licensing Standard for AI (TDLS-AI) v0.1 and fills the standard's scoring sheet with what the declaration's own fields state. Version 0.1.1, for schema 0.3.0.
 
-It runs the v0.1 validator: the text of `schema/validate.py` published with TDLS-AI v0.1, at commit de671fb of the standard's venue, SHA-256 d284243608edd1ce4be6e2a3f8627a6185e17eef0bfe2e77547df990c33b39d6. The tool carries that file byte for byte and checks its SHA-256 on every run, so its verdict on a declaration is the verdict of that file. Later commits of the venue carry later versions of `validate.py`, from version 0.3.1 at commit 592e0d4 onward, and Data Raisonné 0.1.0 runs none of them. To that verdict it adds the requirement and the question behind each finding, and the rows of Part 5 that the declaration makes not applicable.
+It runs the v0.1 validator: the text of `schema/validate.py` published with TDLS-AI v0.1, at commit de671fb of the standard's venue, SHA-256 d284243608edd1ce4be6e2a3f8627a6185e17eef0bfe2e77547df990c33b39d6. The tool carries that file byte for byte and checks its SHA-256 on every run, so its verdict on a declaration is the verdict of that file. Later commits of the venue carry later versions of `validate.py`, from version 0.3.1 at commit 592e0d4 onward, and Data Raisonné 0.1.1 runs none of them. To that verdict it adds the requirement and the question behind each finding, and the rows of Part 5 that the declaration makes not applicable.
 
 ## Commands
 
@@ -49,7 +49,7 @@ Applicable: 7 of 12. Maximum: 21. Total: for the buyer, once each row is scored.
 
 Part 5 scores each requirement "at the tier the evidence supports". The evidence is the buyer's to read, so the tool scores no tier. It fills three things:
 
-1. In version 0.1.0, a row is N/A only where the declaration's own fields meet Part 5's condition for it (Part 5 names R3, R4, R6, R7, R8, R11 and R12) and no other field in the same block says otherwise. A field that says "unknown", or a declared field that contradicts the flag, leaves the row with the buyer, with the fields listed. Two N/A rows are marked "for the buyer to confirm": R11, whose condition includes the recorded search, which the buyer reads, and R6 where physiological signals are classified as no health information, a classification R6 gives the buyer's counsel to judge. Every N/A rests on the vendor's declared answers, and the buyer may score any row the evidence shows applies.
+1. In version 0.1.1, a row is N/A only where the declaration's own fields meet Part 5's condition for it (Part 5 names R3, R4, R6, R7, R8, R11 and R12) and no other field in the same block says otherwise. A field that says "unknown", or a declared field that contradicts the flag, leaves the row with the buyer, with the fields listed. Two N/A rows are marked "for the buyer to confirm": R11, whose condition includes the recorded search, which the buyer reads, and R6 where physiological signals are classified as no health information, a classification R6 gives the buyer's counsel to judge. Every N/A rests on the vendor's declared answers, and the buyer may score any row the evidence shows applies.
 2. The maximum: 3 for each applicable requirement.
 3. The notes Part 5 asks for: where sensor records or human data made to order bring a second tier paragraph (R1, R2), a note that the requirement is scored at the lower of the two tiers and that Notes records both; and the answer to the last part of question 11, which changes no score.
 
@@ -63,23 +63,23 @@ python3 -m venv .venv
 .venv/bin/dataraisonne --version
 ```
 
-Python 3.9 or later. Debian 12 and Ubuntu 24.04 refuse `pip install` into the system Python (PEP 668), so these commands install into a virtual environment. The last prints `dataraisonne 0.1.0 (TDLS-AI v0.1, schema 0.3.0)`. The other commands here assume `.venv/bin` is on the path, as `source .venv/bin/activate` sets it. It needs `jsonschema`, the JSON Schema library the validator runs on, and `rfc3339-validator`, which the validator requires for its date and time check.
+Python 3.9 or later. Debian 12 and Ubuntu 24.04 refuse `pip install` into the system Python (PEP 668), so these commands install into a virtual environment. The last prints `dataraisonne 0.1.1 (TDLS-AI v0.1, schema 0.3.0)`. The other commands here assume `.venv/bin` is on the path, as `source .venv/bin/activate` sets it. It needs `jsonschema`, the JSON Schema library the validator runs on, and `rfc3339-validator`, which the validator requires for its date and time check.
 
 ## In a GitHub workflow
 
 ```yaml
-- name: Check the vendor declaration with Data Raisonné 0.1.0
+- name: Check the vendor declaration with Data Raisonné 0.1.1
   shell: bash
   env:
     DECLARATION: vendor/declaration.json
   run: |
     python3 -m venv "$RUNNER_TEMP/dataraisonne"
-    "$RUNNER_TEMP/dataraisonne/bin/python" -m pip install --quiet dataraisonne==0.1.0 jsonschema==4.26.0 rfc3339-validator==0.1.4
+    "$RUNNER_TEMP/dataraisonne/bin/python" -m pip install --quiet dataraisonne==0.1.1 jsonschema==4.26.0 rfc3339-validator==0.1.4
     "$RUNNER_TEMP/dataraisonne/bin/python" -m dataraisonne check -- "$DECLARATION"
     "$RUNNER_TEMP/dataraisonne/bin/python" -m dataraisonne score --format md -- "$DECLARATION" >> "$GITHUB_STEP_SUMMARY"
 ```
 
-Paste this step into a job that runs on Linux or macOS with Python 3.10 or later as `python3`, the oldest Python that jsonschema 4.26.0 supports. It installs Data Raisonné 0.1.0 from the Python Package Index into a private environment, with jsonschema 4.26.0 and rfc3339-validator 0.1.4 pinned, since those two libraries decide the validator's format checks. The step fails when the declaration does not validate, and writes the Part 5 sheet to the job summary when it does.
+Paste this step into a job that runs on Linux or macOS with Python 3.10 or later as `python3`, the oldest Python that jsonschema 4.26.0 supports. It installs Data Raisonné 0.1.1 from the Python Package Index into a private environment, with jsonschema 4.26.0 and rfc3339-validator 0.1.4 pinned, since those two libraries decide the validator's format checks. The step fails when the declaration does not validate, and writes the Part 5 sheet to the job summary when it does.
 
 ## As a Model Context Protocol server
 
@@ -91,7 +91,7 @@ The server reads the bundled files and the declaration it is handed, writes that
 
 ## Tested
 
-Version 0.1.0 passes 323 tests on Python 3.9, 3.11 and 3.13. On 284 test declarations, most of them the standard's example with one field removed, set to null or set to the number 12345, `check` gives the v0.1 validator's exit code and every one of its lines, and cites every finding. A forged bytecode file placed beside the bundled validator is never run. It also passes Data Touchstone 0.1.0, 47 of 47 cases, a test set by the same author for tools that check and score TDLS-AI v0.1 declarations.
+Version 0.1.1 passes 323 tests on Python 3.9, 3.11 and 3.13. On 284 test declarations, most of them the standard's example with one field removed, set to null or set to the number 12345, `check` gives the v0.1 validator's exit code and every one of its lines, and cites every finding. A forged bytecode file placed beside the bundled validator is never run. It also passes Data Touchstone 0.1.0, 47 of 47 cases, a test set by the same author for tools that check and score TDLS-AI v0.1 declarations.
 
 ## The bundled files
 

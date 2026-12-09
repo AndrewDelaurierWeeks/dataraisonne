@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dataraisonne"
-version = "0.1.0"
+version = "0.1.1"
 description = "Checks a TDLS-AI v0.1 vendor declaration with the v0.1 validator and fills the Part 5 scoring sheet from what it declares."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -22,7 +22,7 @@ dependencies = ["jsonschema>=4.18", "rfc3339-validator>=0.1.4"]
 
 [project.urls]
 Standard = "https://datalicensingstandard.org/v0.1/"
-"Bundled files (venue commit de671fb)" = "https://github.com/AndrewDelaurierWeeks/data-licensing-standard/commit/de671fb7d37a0aff6b5c247635004bf6b41facec"
+"Bundled files (de671fb)" = "https://github.com/AndrewDelaurierWeeks/data-licensing-standard/commit/de671fb7d37a0aff6b5c247635004bf6b41facec"
 
 [project.scripts]
 dataraisonne = "dataraisonne.cli:main"
